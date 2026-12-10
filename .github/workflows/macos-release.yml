@@ -1,6 +1,10 @@
 name: Publish AgentForge for Mac
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/macos-release.yml
   workflow_dispatch:
 
 permissions:
@@ -12,11 +16,11 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Check out validated Mac source
+      - name: Check out validated AgentForge 1.0.8 source
         uses: actions/checkout@v4
         with:
-          repository: Ravindu200232/agentforge-studio
-          ref: 190fe64094217304b6dce1bfbb04e5491ad98f41
+          repository: ravindu2232/agentforge-studio
+          ref: 6a308547e90fb431f471d17c9b5ea5014122c4a7
           path: source
           persist-credentials: false
 
@@ -52,16 +56,17 @@ jobs:
           VERSION="$(node -p "require('./desktop/package.json').version")"
           ARCH="$(uname -m)"
           test "$ARCH" = arm64
-          test "$VERSION" = 1.1.0
+          test "$VERSION" = 1.0.8
           APP=release/out-mac/AgentForge.app
           DMG="release/out-mac/AgentForge-${VERSION}-mac-${ARCH}.dmg"
           ZIP="release/out-mac/AgentForge-${VERSION}-mac-${ARCH}.zip"
           codesign --verify --deep --strict --verbose=4 "$APP"
           hdiutil verify "$DMG"
           unzip -tq "$ZIP"
+          "$APP/Contents/Resources/app/python/bin/python3" -c 'import spacy,thinc.backends.numpy_ops,presidio_analyzer,presidio_anonymizer,PIL,pypdf,docx,openpyxl,pptx,bs4,olefile'
           shasum -a 256 "$DMG" "$ZIP" > release/out-mac/SHA256SUMS.txt
 
-      - name: Publish separate Mac release
+      - name: Publish separate Mac release v1.0.8-mac
         working-directory: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,18 +74,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG=v1.1.0-mac
-          DMG=release/out-mac/AgentForge-1.1.0-mac-arm64.dmg
-          ZIP=release/out-mac/AgentForge-1.1.0-mac-arm64.zip
+          TAG=v1.0.8-mac
+          DMG=release/out-mac/AgentForge-1.0.8-mac-arm64.dmg
+          ZIP=release/out-mac/AgentForge-1.0.8-mac-arm64.zip
           SHA=release/out-mac/SHA256SUMS.txt
           cp release/mac-release-notes.md release/out-mac/RELEASE_NOTES.md
-          printf '\nSource: https://github.com/Ravindu200232/agentforge-studio/commit/190fe64094217304b6dce1bfbb04e5491ad98f41\n' >> release/out-mac/RELEASE_NOTES.md
+          printf '\nSource: https://github.com/ravindu2232/agentforge-studio/commit/6a308547e90fb431f471d17c9b5ea5014122c4a7\n' >> release/out-mac/RELEASE_NOTES.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$DMG" "$ZIP" "$SHA" --clobber
-            gh release edit "$TAG" --notes-file release/out-mac/RELEASE_NOTES.md
+            gh release edit "$TAG" --title 'AgentForge 1.0.8 for Mac (Apple Silicon)' --notes-file release/out-mac/RELEASE_NOTES.md --latest=false
           else
             gh release create "$TAG" "$DMG" "$ZIP" "$SHA" \
-              --title 'AgentForge 1.1.0 for Mac (Apple Silicon)' \
+              --title 'AgentForge 1.0.8 for Mac (Apple Silicon)' \
               --notes-file release/out-mac/RELEASE_NOTES.md \
               --target main --latest=false
           fi
