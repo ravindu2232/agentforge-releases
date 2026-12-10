@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ravindu2232/agentforge-studio
-          ref: 6a308547e90fb431f471d17c9b5ea5014122c4a7
+          ref: cd27a8125df03cec424bf42f0701954f3fbb3c6c
           path: source
           persist-credentials: false
 
@@ -79,7 +79,7 @@ jobs:
           ZIP=release/out-mac/AgentForge-1.0.8-mac-arm64.zip
           SHA=release/out-mac/SHA256SUMS.txt
           cp release/mac-release-notes.md release/out-mac/RELEASE_NOTES.md
-          printf '\nSource: https://github.com/ravindu2232/agentforge-studio/commit/6a308547e90fb431f471d17c9b5ea5014122c4a7\n' >> release/out-mac/RELEASE_NOTES.md
+          printf '\nSource: https://github.com/ravindu2232/agentforge-studio/commit/cd27a8125df03cec424bf42f0701954f3fbb3c6c\n' >> release/out-mac/RELEASE_NOTES.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$DMG" "$ZIP" "$SHA" --clobber
             gh release edit "$TAG" --title 'AgentForge 1.0.8 for Mac (Apple Silicon)' --notes-file release/out-mac/RELEASE_NOTES.md --latest=false
