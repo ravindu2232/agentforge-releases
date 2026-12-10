@@ -81,19 +81,19 @@ jobs:
           $zip = 'source/release/out/AgentForge-1.0.8-win-x64.zip'
           $exe = 'source/release/out/AgentForgeSetup.exe'
           $manifest = 'source/release/out/manifest.json'
-          $notes = @"
-# AgentForge 1.0.8 for Windows (64-bit)
-
-Download **AgentForgeSetup.exe** and run it to install AgentForge 1.0.8 for your Windows account (no administrator rights required).
-
-## What's new in 1.0.8
-- **Universal drag-and-drop ingestion:** Drop files, archives (ZIP/TAR), images, and live web URLs into any composer — files are staged directly into the project and inspected with AI visual & multi-page link analysis.
-- **Full agent tool access:** Natural read, write, edit, command execution, vision-in-loop, and local PC path reading across interview, prototype, and builder stages.
-- **High-fidelity design template prototypes:** Selected ThemeWagon / design templates drive layout, colors, typography, components, and motion while populating your SRS content.
-- **All-plugins CLI & browser sign-in:** Connect Stripe, Resend, Cloudinary, Google Analytics, PostHog, Amazon S3, PayHere, PayPal, Razorpay, Twilio, SendGrid, Mailgun, Mapbox, Plausible, and more via CLI/browser sign-in and auto-detect, with automatic Builder credential reuse so connected plugins are never asked for keys again.
-
-Source: https://github.com/ravindu2232/agentforge-studio/commit/6a308547e90fb431f471d17c9b5ea5014122c4a7
-"@
+          $notes = @(
+            '# AgentForge 1.0.8 for Windows (64-bit)',
+            '',
+            'Download **AgentForgeSetup.exe** and run it to install AgentForge 1.0.8 for your Windows account (no administrator rights required).',
+            '',
+            '## What is new in 1.0.8',
+            '- **Universal drag-and-drop ingestion:** Drop files, archives (ZIP/TAR), images, and live web URLs into any composer — files are staged directly into the project and inspected with AI visual & multi-page link analysis.',
+            '- **Full agent tool access:** Natural read, write, edit, command execution, vision-in-loop, and local PC path reading across interview, prototype, and builder stages.',
+            '- **High-fidelity design template prototypes:** Selected ThemeWagon / design templates drive layout, colors, typography, components, and motion while populating your SRS content.',
+            '- **All-plugins CLI & browser sign-in:** Connect Stripe, Resend, Cloudinary, Google Analytics, PostHog, Amazon S3, PayHere, PayPal, Razorpay, Twilio, SendGrid, Mailgun, Mapbox, Plausible, and more via CLI/browser sign-in and auto-detect, with automatic Builder credential reuse so connected plugins are never asked for keys again.',
+            '',
+            'Source: https://github.com/ravindu2232/agentforge-studio/commit/6a308547e90fb431f471d17c9b5ea5014122c4a7'
+          ) -join "`n"
           $notesFile = Join-Path $env:RUNNER_TEMP 'win-release-notes.md'
           [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))
           gh release view $tag 2>$null
